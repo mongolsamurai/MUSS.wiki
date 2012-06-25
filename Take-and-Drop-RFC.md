@@ -16,3 +16,15 @@
              else:
                 # this is something other than a player taking/dropping, check the attribute lock
                 self.location = destination
+
+    class Take(Command):
+        execute(self, player, args):
+            with authority_of(player):
+                args["thing"].move(player, player)
+            player.emit("something informative")
+
+    class Drop(Command):
+        execute(self, player, args):
+            with authority_of(player):
+                args["thing"].move(player, player.location)
+            player.emit("something informative")
