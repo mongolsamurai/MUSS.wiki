@@ -1,7 +1,4 @@
     class Thing(Object):
-        locks["take"] = Pass()
-        locks["drop"] = Pass()
-
         move(self, player=None, destination)
             auth = muss.locks.authority()
             if destination == self.location:
