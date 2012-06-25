@@ -9,7 +9,7 @@
                 locks["take"]() or raise LockFailedError
             elif self.location == player:
                 locks["drop"]() or raise LockFailedError
-             else:
+            else:
                 # this is something other than a player taking/dropping, so check the attribute lock
                 self.location = destination
             # we passed take/drop, we don't need to pass the attribute lock
