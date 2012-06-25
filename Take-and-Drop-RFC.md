@@ -1,5 +1,5 @@
     class Object(object):
-        move(self, player=None, destination)
+        move(self, destination)
             if destination == self.location:
                 raise UserError("wat")
             self.location.locks["remove"]() or raise LockFailedError
@@ -19,11 +19,11 @@
     class Take(Command):
         execute(self, player, args):
             with authority_of(player):
-                args["thing"].move(player, player)
+                args["thing"].move(player)
             player.emit("something informative")
 
     class Drop(Command):
         execute(self, player, args):
             with authority_of(player):
-                args["thing"].move(player, player.location)
+                args["thing"].move(player.location)
             player.emit("something informative")
