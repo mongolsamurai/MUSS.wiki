@@ -1,4 +1,4 @@
-    class Thing(Object):
+    class Object(object):
         move(self, player=None, destination)
             auth = muss.locks.authority()
             if destination == self.location:
