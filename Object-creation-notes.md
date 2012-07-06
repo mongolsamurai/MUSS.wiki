@@ -10,4 +10,5 @@ for example:
 * `create food.Fruit a ripe yellow banana` (creates a Fruit item called "a ripe yellow banana")
 
 we'll need a token to match an object type; I'm not sure how to go about this
+
 we'll also eventually need an object creation mode that lets us set variables on objects in a friendly way
