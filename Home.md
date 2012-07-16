@@ -3,8 +3,9 @@ Tasks within each category are listed by rough order of Fizz's opinion about the
 
 ### Building Tools ###
 * Set ([#24](https://github.com/rlazarus/MUSS/issues/24))
-* object-type token ([#27](https://github.com/rlazarus/MUSS/issues/27))
+* object-type token allowing user-defined types ([#27](https://github.com/rlazarus/MUSS/issues/27))
  * [Refine command-line item creation](https://github.com/rlazarus/MUSS/wiki/Object-creation-notes) ([#23](https://github.com/rlazarus/MUSS/issues/23))
+ * add type-limiting to object tokens (and/or method checking to disambiguation)
 * [exits](https://github.com/rlazarus/MUSS/tree/exits) ([#22](https://github.com/rlazarus/MUSS/issues/22))
  * room creation mode? at least a quick dig shortcut
 * creation mode ([#28](https://github.com/rlazarus/MUSS/issues/28))
