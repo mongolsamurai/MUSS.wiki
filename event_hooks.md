@@ -34,6 +34,7 @@ _Note: I use a fantasy magic theme for the following description, but this theme
   * A spellbook can be created using the `create` command, with the form `create muss.db.EventLibrary <python module> <name>`
   * A created spellbook contains an immutable list of spells once created, with each spell corresponding to one object declared in the specified module.
   * Defining `Event` subclasses and declaring `Event` object instances is beyond the scope of this command system. The user is expected to do this by writing python.
+
 2. Scrolls (_db.EventApplicator(Object)_)
   * A scroll object is an in-game tool used to apply an event to an object.
   * The purpose of the scroll class is to provide an in-game interface to the `register_event()` method of in-game objects.
@@ -41,7 +42,8 @@ _Note: I use a fantasy magic theme for the following description, but this theme
   * Successfully scribing a scroll creates a new object in the player's inventory named e.g. "scroll of <spell_name>". _The class object descriptor prefix ("scroll of ") should be customizable by some mechanism to avoid forcing a fantasy magic theme on the whole event system._
   * Scrolls are expended to apply the registered event object onto a chosen object, with a new command: `use <scroll_name> <target_object>.<trigger>` _(or some variant thereof... perhaps `read` as an alternate syntax for fantasy themed games.)_
   * On use, the scroll object calls `<target_object>.register_event(<trigger>, <event>)`, where `<trigger>` is the trigger string that will cause the event to occur, and `<event>` is the event object bound to the "spell name" from which the scroll was created. It then (optionally?) calls `self.destroy()`.
-3. Wands
+
+3. Wands (_db.EventInvoker(Object)_)
   * A wand object functions is an in-game object which has an event registered to it using a custom trigger (`'zap'` is a likely candidate).
   * The purpose of a wand is to provide an interface to an alternate method of invoking `db.Object.run_event()`.
   * When an event registered to the wand is triggered in the required way (by means of a new command, perhaps `zap <wand_name> <target>`), the event is called using the target as the triggering entity: `<wand>.run_event('zap', <target>, wielder=<carrying_player>)`.
