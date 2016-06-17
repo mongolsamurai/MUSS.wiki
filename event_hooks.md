@@ -26,6 +26,7 @@ A game interface has yet to be developed to interact with the events system. For
 One proposed model for interacting with events and event registration involves a new class hierarchy derived directly from `db.Object`, and would function as follows:
 
 _Note: this is proposed functionality only. at this time, none of this has been implemented._
+
 _Note: I use a fantasy magic theme for the following description, but this theme shouldn't actually be intrinsic to the system, for reasons that are probably obvious. it is used here simply for illustrative purposes._
 
 1. Spellbooks (_db.EventLibrary(Object)_)
