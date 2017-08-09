@@ -36,7 +36,7 @@ Development is this is under way (see [Event Tools](Event Tools)).
 
 `unequip`, `remove`, and `doff` are run on the calling player and the gear they wish to remove, when they use one of those three commands.
 
-`give` and `put` are both run on the calling player and on the item they are attempting to get rid of, when they call a corresponding command.`drop` is called on t
+`give` and `put` are both run on the calling player and on the item they are attempting to get rid of, when they call a corresponding command.
 
 `accept` and `receive` are both run on the receiving player or object when someone tries to give something to them or it.
 
