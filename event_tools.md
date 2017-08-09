@@ -1,0 +1,34 @@
+# Event Tools
+
+This page illustrates the tools available in-game to players and server admins to manipulate and apply events from within the game world.
+
+## Potential Mechanics
+
+One proposed model for interacting with events and event registration involves a new class hierarchy derived directly from `db.Object`, and would function as follows:
+
+_Note: this is proposed functionality only. at this time, none of this has been implemented._
+
+_Note: I use a fantasy magic theme for the following description, but this theme shouldn't actually be intrinsic to the system, for reasons that are probably obvious. it is used here simply for illustrative purposes._
+
+1. Spellbooks (_db.EventLibrary(Object)_)
+  * A spellbook object is an in-game representation of a Python library of Event objects. It deals with objects only, not with class definitions.
+  * The purpose of the spellbook class is essentially to bind python `Event` objects into the namespace of the game engine, to allow other command to work with them with greater syntactic simplicity, and without requiring that the user have a deep understanding of the game engine or of python programming.
+  * A spellbook can be created using the `create` command, with the form `create muss.db.EventLibrary <python module> <name>`
+  * A created spellbook contains an immutable list of spells once created, with each spell corresponding to one object declared in the specified module.
+  * Defining `Event` subclasses and declaring `Event` object instances is beyond the scope of this command system. The user is expected to do this by writing python.
+
+2. Scrolls (_db.EventApplicator(Object)_)
+  * A scroll object is an in-game tool used to apply an event to an object.
+  * The purpose of the scroll class is to provide an in-game interface to the `register_event()` method of in-game objects.
+  * A scroll can be created using a new command: `scribe <spellbook_name>.<spell_name>`, where `<spell_name>` is the `name` attribute of an `Event` object bound in the named spellbook, which must be available to the player. _The command name should probably be changed to be something more generic, or be given some aliases._
+  * Successfully scribing a scroll creates a new object in the player's inventory named e.g. "scroll of <spell_name>". _The class object descriptor prefix ("scroll of ") should be customizable by some mechanism to avoid forcing a fantasy magic theme on the whole event system._
+  * Scrolls are expended to apply the registered event object onto a chosen object, with a new command: `use <scroll_name> <target_object>.<trigger>` _(or some variant thereof... perhaps `read` as an alternate syntax for fantasy themed games.)_
+  * On use, the scroll object calls `<target_object>.register_event(<trigger>, <event>)`, where `<trigger>` is the trigger string that will cause the event to occur, and `<event>` is the event object bound to the "spell name" from which the scroll was created. It then (optionally?) calls `self.destroy()`.
+
+3. Wands (_db.EventInvoker(Object)_)
+  * A wand object functions is an in-game object which has an event registered to it using a custom trigger (`'zap'` is a likely candidate).
+  * The purpose of a wand is to provide an interface to an alternate method of invoking `db.Object.run_event()`.
+  * Wands are created in a similar method to scrolls, probably a command resembling `enchant <spellbook>.<spell_name>`, which would yield a `wand of <spell_name>`.
+  * When an event registered to the wand is triggered in the required way (by means of a new command, perhaps `zap <wand_name> <target>`), the event is called using the target as the triggering entity: `<wand>.run_event('zap', <target>, wielder=<carrying_player>)`.
+  * By this mechanism, an event can "be triggered" by an entity which is otherwise not inclined to take an action that could be predicted or recognized by a pre-placed event registration (such as an inanimate object, or unpredictable other player), at the whim of a "third party" (the wand holder).
+  * Without this feature, all events occur as a result of interaction between a source (the object to which the event is registered) and the triggering entity. With a wand, an event can be triggered by an event between the source and an acting entity, but the effects can occur between the source and a different entity. Among other things, this could be used to greatly speed up world creation. It also provides a point from which to build richer sorts of player interaction (e.g. combat systems, active NPCs).
